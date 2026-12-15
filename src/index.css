@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #142D50;
+  --color-navy-light: #1F426B;
+  --color-navy-deep: #0E213C;
+  --color-canvas: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-ink: #1E293B;
+  --color-muted: #64748B;
+  --color-line: #E2E8F0;
+  --color-sky-accent: #7DD3FC;
+  --font-sans: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+    background-image: radial-gradient(1100px 420px at 50% -220px, rgba(20, 45, 80, 0.055), transparent 70%);
+    background-repeat: no-repeat;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background: rgba(20, 45, 80, 0.14);
+    color: #142d50;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .card {
+    @apply rounded-2xl border border-line/80 bg-surface;
+    box-shadow:
+      0 1px 2px rgba(16, 24, 40, 0.04),
+      0 10px 28px -18px rgba(16, 24, 40, 0.16);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-navy/15;
+    box-shadow:
+      0 1px 2px rgba(16, 24, 40, 0.04),
+      0 12px 32px -18px rgba(20, 45, 80, 0.24);
+  }
+
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy/40;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .compact .app-main {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+}
+
+@keyframes kasana-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: kasana-fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes kasana-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop {
+  animation: kasana-pop 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
