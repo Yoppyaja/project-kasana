@@ -62,7 +62,7 @@ export function AuthShowcase() {
             <div className="mt-5 flex h-28 items-end gap-2.5">
               {bars.map((value, index) => (
                 <div key={days[index]} className="flex flex-1 flex-col items-center gap-2">
-                  <div className="flex h-24 w-full items-end justify-center rounded-md bg-white/[0.04]">
+                  <div className="flex h-24 w-full items-end justify-center rounded-md bg-white/4">
                     <div
                       className={`w-full rounded-md ${index === bars.length - 1 ? 'bg-sky-300' : 'bg-white/25'}`}
                       style={{ height: `${value}%` }}
@@ -82,7 +82,7 @@ export function AuthShowcase() {
             </div>
           </div>
 
-          <div className="mt-3 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
+          <div className="mt-3 flex items-center gap-3 rounded-xl border border-white/10 bg-white/4 px-4 py-3">
             <CheckCircle2 size={16} className="shrink-0 text-emerald-300" />
             <p className="text-[11px] leading-relaxed text-white/55">
               Rekomendasi tindakan berdasarkan data usaha Anda — bukan sekadar catatan.

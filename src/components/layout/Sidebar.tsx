@@ -70,15 +70,15 @@ function NavGroup({
                   collapsed ? 'justify-center' : ''
                 } ${
                   isActive
-                    ? 'bg-white/[0.10] text-white shadow-sm ring-1 ring-inset ring-white/10'
-                    : 'text-white/55 hover:bg-white/[0.05] hover:text-white'
+                    ? 'bg-white/10 text-white shadow-sm ring-1 ring-inset ring-white/10'
+                    : 'text-white/55 hover:bg-white/5 hover:text-white'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
                   {isActive && !collapsed && (
-                    <span className="absolute -left-3 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-sky-300" />
+                    <span className="absolute -left-3 top-1/2 h-5 w-0.75 -translate-y-1/2 rounded-r-full bg-sky-300" />
                   )}
                   <Icon size={18} strokeWidth={isActive ? 2.1 : 1.8} className={isActive ? 'text-sky-200' : ''} />
                   {!collapsed && <span className="truncate">{item.label}</span>}
@@ -136,13 +136,13 @@ function SidebarInner({
         <NavGroup title="Akun" items={accountNav} collapsed={collapsed} onNavigate={onNavigate} />
       </nav>
 
-      <div className={`relative z-10 mt-4 space-y-1 border-t border-white/[0.08] px-4 pt-4 ${collapsed ? 'px-3' : ''}`}>
+      <div className={`relative z-10 mt-4 space-y-1 border-t border-white/8 px-4 pt-4 ${collapsed ? 'px-3' : ''}`}>
         {onToggleCollapse && (
           <button
             type="button"
             onClick={onToggleCollapse}
             title={collapsed ? 'Perluas sidebar' : 'Ciutkan sidebar'}
-            className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[12px] font-semibold text-white/45 transition hover:bg-white/[0.06] hover:text-white ${
+            className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[12px] font-semibold text-white/45 transition hover:bg-white/6 hover:text-white ${
               collapsed ? 'justify-center' : ''
             }`}
           >
@@ -180,7 +180,7 @@ export function Sidebar({ collapsed, mobileOpen, onToggleCollapse, onCloseMobile
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[264px] flex-col overflow-hidden bg-gradient-to-b from-navy via-[#132B4D] to-navy-deep py-5 transition-transform duration-300 lg:hidden ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-66 flex-col overflow-hidden bg-linear-to-b from-navy via-[#132B4D] to-navy-deep py-5 transition-transform duration-300 lg:hidden ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -189,8 +189,8 @@ export function Sidebar({ collapsed, mobileOpen, onToggleCollapse, onCloseMobile
       </aside>
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 hidden flex-col overflow-hidden border-r border-white/[0.06] bg-gradient-to-b from-navy via-[#132B4D] to-navy-deep py-5 shadow-xl shadow-navy/20 transition-all duration-300 lg:flex ${
-          collapsed ? 'w-[76px]' : 'w-[264px]'
+        className={`fixed inset-y-0 left-0 z-40 hidden flex-col overflow-hidden border-r border-white/6 bg-linear-to-b from-navy via-[#132B4D] to-navy-deep py-5 shadow-xl shadow-navy/20 transition-all duration-300 lg:flex ${
+          collapsed ? 'w-19' : 'w-66'
         }`}
       >
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(125,211,252,0.12),transparent_42%)]" />
