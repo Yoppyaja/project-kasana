@@ -263,10 +263,10 @@ export function Topbar({ onOpenMobile, onLogout }: TopbarProps) {
                 {initials(displayUser?.name ?? 'Pengguna')}
               </span>
               <span className="hidden text-left leading-tight sm:block">
-                <span className="block max-w-[140px] truncate text-xs font-semibold text-ink">
+                <span className="block max-w-35 truncate text-xs font-semibold text-ink">
                   {displayUser?.name ?? 'Pengguna'}
                 </span>
-                <span className="block max-w-[140px] truncate text-[10px] text-muted">
+                <span className="block max-w-35 truncate text-[10px] text-muted">
                   {displayUser?.email ?? ''}
                 </span>
               </span>

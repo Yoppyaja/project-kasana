@@ -18,7 +18,7 @@ export function DynamicAttributeField({ attribute, value, onChange, error }: Dyn
           {attribute.name}
           {attribute.required && <span className="text-red-500">*</span>}
         </p>
-        <div className="flex h-[42px] items-center gap-2.5 rounded-xl border border-line bg-surface px-3.5">
+        <div className="flex h-10.5 items-center gap-2.5 rounded-xl border border-line bg-surface px-3.5">
           <Toggle checked={checked} onChange={(next) => onChange(next)} label={attribute.name} />
           <span className="text-xs font-medium text-muted">{checked ? 'Ya' : 'Tidak'}</span>
         </div>
